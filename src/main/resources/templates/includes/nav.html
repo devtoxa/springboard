@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+
+<body th:fragment="navFragment">
+<div class="jumbotron text-center" style="margin-bottom: 0">
+    <h1>Spring Boot Board</h1>
+</div>
+<nav class="navbar navbar-expand-sm bg-secondary navbar-dark mb-3">
+    <div class="container">
+        <!--왼쪽 -->
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="navbar-brand" href="/home">홈</a>
+            <li class="nav-item">
+                <a class="navbar-brand" href="/board/list">리스트</a>
+            <li class="nav-item">
+                <a th:if="${ session.sMember != null }" class="navbar-brand" th:href="@{/board/insert}">글쓰기</a>
+            </li>
+        </ul>
+        <!-- 오른쪽 -->
+        <ul class="navbar-nav">
+            <!-- guest -->
+            <th:block th:if="${session.sMember == null}">
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/member/join}">회원가입</a>
+                </li>
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/member/login}">로그인</a>
+                </li>
+            </th:block>
+
+            <!--user-->
+            <th:block th:if="${session.sMember != null}">
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/member/update}">회원수정</a>
+                </li>
+                <li class="nav-item">
+                    <a class="navbar-brand"
+                       th:href="@{/member/logout}"
+                       th:text="|로그아웃(${session.sMember.id})|">로그아웃</a>
+                </li>
+            </th:block>
+        </ul>
+    </div>
+</nav>
+</body>
+</html>

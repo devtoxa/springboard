@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head th:replace="~{includes/head :: headFragment('BoardList')}"></head>
+<body>
+<th:block th:replace="~{includes/nav :: navFragment}">
+</th:block>
+<div class="container mt-3">
+    <form id="frm">
+        <div class="row">
+            <div class="col mb-3">
+                <label for="id">id:</label> <input type="text" class="form-control"
+                                                   id="id" placeholder="Enter Userid" name="id">
+            </div>
+            <div class="col mb-3 align-self-end">
+                <span id="loginCheck"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="password">Password:</label>
+            <input type="password" class="form-control" id="password" placeholder="Enter password" name="password">
+        </div>
+        <div class="mt-3">
+            <button type="button" class="btn btn-primary" id="btnLogin">로그인</button>
+        </div>
+    </form>
+</div>
+<script>
+    document.getElementById("btnLogin").addEventListener("click", function () {
+        const data = {
+            id: document.getElementById("id").value,
+            password: document.getElementById("password").value
+        };
+
+        fetch("/member/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json;charset=utf-8"
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.text())
+            .then(resp => {
+                if (resp === "no") {
+                    alert("회원이 아닙니다. 회원가입 하세요");
+                    location.href = "/member/join";
+                } else if (resp === "success") {
+                    alert("로그인 성공");
+                    location.href = "/board/list";
+                } else if (resp === "fail") {
+                    alert("비밀번호를 확인하세요");
+                    document.getElementById("loginCheck").innerHTML = "<b>비밀번호를 확인하세요</b>";
+                    document.getElementById("password").value = "";
+                }
+            })
+            .catch(e => {
+                alert("로그인 실패 :" + e);
+            });
+    });
+</script>
+<footer th:replace="~{includes/footer :: footerFragment}"></footer>
+</body>
+</html>
